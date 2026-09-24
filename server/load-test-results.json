@@ -1,0 +1,19 @@
+{
+  "runAt": "2026-09-24T04:36:16.975Z",
+  "sessions": 25,
+  "movesAttempted": 1000,
+  "movesAccepted": 947,
+  "conflictsRejectedAndRolledBack": 53,
+  "errors": 0,
+  "broadcastsExpected": 22728,
+  "broadcastsDelivered": 22728,
+  "droppedUpdates": 0,
+  "sessionsDivergedFromDatabase": 0,
+  "ackLatencyMs": {
+    "p50": 1.5,
+    "p95": 3.7,
+    "p99": 8
+  },
+  "durationMs": 831,
+  "note": "Single machine, in-memory MongoDB, websocket transport. Conflicts are expected: they are stale-version moves the server correctly rejected."
+}

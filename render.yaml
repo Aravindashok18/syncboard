@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: syncboard-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false # deploys are triggered by the CI deploy hook after tests pass
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
