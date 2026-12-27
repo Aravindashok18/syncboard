@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SyncBoard: live demo</title>
+    <meta name="description" content="Two people share one task board. Drag a card on one screen and it moves on the other." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./page.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>SyncBoard</h1>
+      <p>Two people share one board. Drag a card on either screen, or use its arrows, and watch it move on the other.</p>
+      <a href="https://github.com/Aravindashok18/syncboard">Code on GitHub</a>
+    </header>
+    <main class="page">
+      <div class="screens">
+        <section class="screen" aria-labelledby="t-priya"><h2 id="t-priya">Priya’s screen</h2><div id="priya" class="app"><p class="wait">Loading…</p></div></section>
+        <section class="screen" aria-labelledby="t-arjun"><h2 id="t-arjun">Arjun’s screen</h2><div id="arjun" class="app"><p class="wait">Loading…</p></div></section>
+      </div>
+
+      <div class="two">
+        <section aria-labelledby="t-clash">
+          <h2 id="t-clash">What if both move the same card?</h2>
+          <p>Every card has a version number. The server saves a move only if it was based on the latest version, so the second person’s move is refused and undone on their screen.</p>
+          <div class="row">
+            <button type="button" id="clash" disabled>Move one card from both screens</button>
+            <label for="delay">Network delay <output id="delay-out" for="delay">200 ms</output><input id="delay" type="range" min="0" max="1500" step="50" value="200" /></label>
+          </div>
+        </section>
+        <section aria-labelledby="t-log">
+          <h2 id="t-log">What the server decided</h2>
+          <ol id="log" aria-live="polite"><li class="quiet">Move a card to see the first entry.</li></ol>
+        </section>
+      </div>
+
+      <section aria-labelledby="t-load">
+        <h2 id="t-load">25 people moving cards at once</h2>
+        <p>This runs the project’s own load test on a separate board: 25 sessions make 40 random moves each, all at the same time. It then checks that every saved move reached all the other sessions, and that every screen ends up matching the database.</p>
+        <button type="button" id="load">Run the load test</button> <span id="load-status" role="status"></span>
+        <div class="scroll" tabindex="0" role="region" aria-label="Load test results">
+          <table>
+            <thead><tr><th scope="col">Run</th><th scope="col">Moves tried</th><th scope="col">Saved</th><th scope="col">Refused as out of date</th><th scope="col">Updates delivered</th><th scope="col">Updates lost</th><th scope="col">Screens out of step</th></tr></thead>
+            <tbody>
+              <tr id="here"><th scope="row">This page</th><td colspan="6" class="quiet">Not run yet</td></tr>
+              <tr><th scope="row">Real server, 24 Sep 2026</th><td>1,000</td><td>947</td><td>53</td><td>22,728 of 22,728</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-how">
+        <h2 id="t-how">How this page works</h2>
+        <ul>
+          <li>The two boards are the project’s React app, and every change goes through the project’s own server code, unchanged.</li>
+          <li>A browser can’t run Node.js or MongoDB, so <a href="https://github.com/Aravindashok18/syncboard/tree/gh-pages/source/stand-ins">small stand-ins</a> hold the data and pass the messages inside this page. The full version uses Socket.IO over WebSockets, with MongoDB.</li>
+          <li>Nothing you type leaves your computer. Reload the page to start again.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

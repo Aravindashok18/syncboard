@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-semibold transition disabled:opacity-50; }
+  .btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-200; }
+  .input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100; }
+}
+:root { color-scheme: light; --ink: #0f172a; --soft: #475569; --line: #cbd5e1; --accent: #4338ca; }
+body { background: #f8fafc; color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.top { background: var(--ink); color: #fff; padding: 14px max(16px, calc((100vw - 1320px) / 2 + 16px)); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+.top h1 { font-size: 1.25rem; font-weight: 700; }
+.top p { flex: 1 1 320px; color: #cbd5e1; }
+.top a { color: #c7d2fe; text-decoration: underline; text-underline-offset: 3px; }
+.page { max-width: 1320px; margin: 0 auto; padding: 16px 16px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.page h2 { font-weight: 650; font-size: 1.1rem; margin: 0 0 4px; }
+.page > section > p, .two p { max-width: 72ch; color: var(--soft); margin: 0 0 12px; }
+.page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.screen > h2 { font-size: .95rem; }
+.app { position: relative; background: #f1f5f9; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 330px; }
+.wait, .quiet { color: var(--soft); }
+.wait { padding: 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.page button#clash, .page button#load { background: var(--accent); color: #fff; font-weight: 600; border-radius: 8px; padding: 9px 16px; }
+.page button#clash:hover, .page button#load:hover { background: #3730a3; }
+.page button:disabled { opacity: .55; }
+label { color: var(--soft); font-size: .95rem; }
+label output { color: var(--ink); font-variant-numeric: tabular-nums; display: inline-block; min-width: 4.5em; }
+label input { display: block; width: 210px; accent-color: var(--accent); }
+#log { display: grid; gap: 6px; font-size: .95rem; }
+#log li { padding-left: 12px; border-left: 3px solid var(--line); }
+#log li.saved { border-color: #059669; }
+#log li.refused { border-color: #dc2626; }
+#load-status { color: var(--soft); margin-left: 8px; }
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; min-width: 760px; width: 100%; font-variant-numeric: tabular-nums; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+thead th { color: var(--soft); vertical-align: bottom; }
+tbody th { font-weight: 600; white-space: nowrap; }
+.page section > ul { list-style: disc; padding-left: 20px; max-width: 76ch; color: var(--soft); display: grid; gap: 4px; }
+:focus-visible { outline: 3px solid #818cf8; outline-offset: 2px; }
+/* The full app fills a window. Here two copies share one page, so the columns are narrower and the card buttons always show. */
+.app .min-h-screen { min-height: 330px; }
+.app header { padding: 8px 12px; }
+.app header a { display: none; }
+.app h1 { font-size: 1rem; }
+.app main { gap: 8px; padding: 10px; }
+.app main > section { width: auto; flex: 1 0 8.4rem; }
+.app main h2 { font-size: .875rem; margin: 0; }
+.app article { padding: 9px 10px; }
+.app article footer { flex-wrap: wrap; row-gap: 2px; }
+.app article footer > span:first-child:not(:empty) { flex: 1 0 100%; }
+.app article footer > span:first-child:empty { display: none; }
+.app article footer > span + span { opacity: 1; margin-left: -6px; }
+.app article footer button { min-width: 26px; min-height: 26px; }
+.app .fixed { position: absolute; }
+@media (max-width: 900px) { .screens, .two { grid-template-columns: minmax(0, 1fr); } }
